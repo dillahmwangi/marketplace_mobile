@@ -35,9 +35,19 @@ class ProductCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Icon (centered)
+            // Product Image or Icon
             Center(
-              child: Icon(product.icon, size: 48, color: Colors.blue.shade700),
+              child: product.imagePath != null && product.imagePath!.isNotEmpty
+                ? Image.network(
+                    product.imagePath!,
+                    height: 48,
+                    width: 48,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Icon(Icons.business_center, size: 48, color: Colors.blue.shade700);
+                    },
+                  )
+                : Icon(Icons.business_center, size: 48, color: Colors.blue.shade700),
             ),
             const SizedBox(height: 14),
 
@@ -59,7 +69,7 @@ class ProductCard extends StatelessWidget {
 
             // Price & Add button row
             Text(
-              product.price,
+              product.formattedPrice,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
@@ -87,7 +97,7 @@ class ProductCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
-                product.category,
+                product.categoryName,
                 style: TextStyle(color: Colors.blue.shade700, fontSize: 12, fontWeight: FontWeight.w500),
               ),
             ),

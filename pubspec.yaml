@@ -34,6 +34,8 @@ dependencies:
 
   http: ^1.2.1  # For handling HTTP requests
   shared_preferences: ^2.2.3 # For storing the user's login token
+  flutter_secure_storage: ^9.0.0 # For secure token storage
+  provider: ^6.1.1 # For state management
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -65,7 +67,7 @@ flutter:
   # assets:
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
- 
+
   assets:
     - assets/images/logo.JPG
 
