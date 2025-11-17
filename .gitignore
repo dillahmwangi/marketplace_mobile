@@ -43,3 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Documentation files (personal notes, not for version control)
+/TODO.md
+/TODO_PROGRESS.md
+/MOBILE_APP_DEVELOPMENT.md
